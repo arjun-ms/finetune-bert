@@ -25,5 +25,5 @@ tests/*.pyzwzwz
 
 venv/
 
-sentiment_model\model_state.bin
+sentiment_model/model_state.bin
 
