@@ -156,13 +156,23 @@ POST /predict
 
 ```
 .
-├── app.py                      # FastAPI app and classifier logic
-├── requirements.txt            # Python dependencies
+├── app.py                  # FastAPI app and classifier logic
+├── requirements.txt        # Python dependencies
+├── README.md               # Project documentation
 ├── tests/
-│   └── test_app.py           # Test suite for the API
-├── tokenizer/                 # Local tokenizer files (e.g., vocab.json, tokenizer_config.json)
-└── sentiment_model/
-    └── model_state.bin        # Fine-tuned model state_dict
+│ └── test_app.py           # API test cases
+├── tokenizer/
+│ ├── special_tokens_map.json
+│ ├── tokenizer_config.json
+│ └── vocab.txt             # Tokenizer files (local)
+├── sentiment_model/
+│ └── model_state.bin       # Fine-tuned DistilBERT model
+├── assets/
+│ ├── test-1.png            # Reference or testing assets
+│ └── test-2.png
+├── .gitignore              # Git ignored files
+└── venv/                   # Virtual environment (optional)
+
 ```
 
 
