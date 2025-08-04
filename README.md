@@ -2,7 +2,6 @@
 
 This is a simple **offline** sentiment analysis API built using **FastAPI** and a locally loaded **DistilBERT** model. The model classifies input text into **Positive** or **Negative** sentiment.
 
----
 
 ## 📦 Features
 
@@ -12,7 +11,7 @@ This is a simple **offline** sentiment analysis API built using **FastAPI** and 
 - ✅ Returns sentiment label and confidence score
 - ✅ Clean and lightweight inference API
 
----
+
 
 ## 🔧 Installation
 
@@ -25,17 +24,17 @@ This is a simple **offline** sentiment analysis API built using **FastAPI** and 
 
 2. **Setting up a Virtual Environment**
 
-```bash
-# Create virtual environment
-python -m venv venv
+    ```bash
+    # Create virtual environment
+    python -m venv venv
 
-# Activate virtual environment
-# On Windows:
-venv\Scripts\activate
+    # Activate virtual environment
+    # On Windows:
+    venv\Scripts\activate
 
-# On macOS/Linux:
-source venv/bin/activate
-```
+    # On macOS/Linux:
+    source venv/bin/activate
+    ```
 
 3. **Install dependencies**:
 
@@ -43,14 +42,36 @@ source venv/bin/activate
    pip install -r requirements.txt
    ```
 
-4. **Make sure you have the following locally saved files**:
+4. **Download the Model Files**:
+
+   **Option A: Download from Hugging Face (Recommended)**
+
+   ```bash
+   # Download the model from Hugging Face
+   git lfs install
+   git clone https://huggingface.co/arjun-ms/finetuned-distil-bert-sentiment
+
+   # Copy the model file to your project
+   cp finetuned-distil-bert-sentiment/model_state.bin ./sentiment_model/
+   cp -r finetuned-distil-bert-sentiment/tokenizer/ ./
+
+   # Clean up
+   rm -rf finetuned-distil-bert-sentiment
+   ```
+
+   **Option B: Manual Download**
+
+   - Download `model_state.bin` from: [https://huggingface.co/arjun-ms/finetuned-distil-bert-sentiment/blob/main/model_state.bin](https://huggingface.co/arjun-ms/finetuned-distil-bert-sentiment/blob/main/model_state.bin)
+   - Place it in the `./sentiment_model/` directory
+   - Download the tokenizer files and place them in the `./tokenizer/` directory
+
+5. **Verify the following files are in place**:
 
    ```
    ./tokenizer/                        # Tokenizer folder
    ./sentiment_model/model_state.bin  # Trained DistilBERT model weights
    ```
 
----
 
 ## 🚀 Running the API
 
@@ -71,7 +92,7 @@ _The image above shows the Swagger UI interface for testing the `/predict` endpo
 
 ![Example 2](assets/test-2.png)
 
-_Here you can see the request body with sample text "This was the worst service I’ve ever experienced." and the response showing "Negative" sentiment with  0.9922 confidence._
+_Here you can see the request body with sample text "This was the worst service I’ve ever experienced." and the response showing "Negative" sentiment with 0.9922 confidence._
 
 ---
 
@@ -79,12 +100,14 @@ _Here you can see the request body with sample text "This was the worst service 
 
 ### Prerequisites
 
-Make sure you have the model files in place before running tests:
+Make sure you have the model files in place before running tests. If you haven't downloaded them yet, follow the installation steps above:
 
 ```
 ./tokenizer/                        # Tokenizer folder
 ./sentiment_model/model_state.bin  # Trained DistilBERT model weights
 ```
+
+**Note**: The model file is ~265MB and can be downloaded from [Hugging Face](https://huggingface.co/arjun-ms/finetuned-distil-bert-sentiment/blob/main/model_state.bin).
 
 ### Run Tests
 
@@ -115,7 +138,7 @@ The test suite includes:
 - ✅ **Response format** - Validates response structure and data types
 - ✅ **Sentiment accuracy** - Tests clear positive/negative cases
 
----
+
 
 ## 📨 API Usage
 
@@ -142,7 +165,6 @@ POST /predict
 }
 ```
 
----
 
 ## 🧠 How It Works
 
@@ -150,7 +172,6 @@ POST /predict
 2. Input text is tokenized and passed through a fine-tuned DistilBERT model.
 3. The model returns a sentiment prediction and its associated confidence score.
 
----
 
 ## 📁 Project Structure
 
@@ -175,23 +196,17 @@ POST /predict
 
 ```
 
-
-
 ## 📌 Notes
 
-- This API does **not** require internet — make sure the tokenizer and model files are downloaded and placed locally.
+- This API does **not** require internet after setup — make sure the tokenizer and model files are downloaded and placed locally.
+- The model files (~265MB) are hosted on [Hugging Face](https://huggingface.co/arjun-ms/finetuned-distil-bert-sentiment) and need to be downloaded separately.
 - The test suite requires the model files to be present in the correct locations.
 - All dependencies are listed in `requirements.txt` and include testing frameworks like `pytest`.
-
-
 
 ## 👤 Author
 
 [**Arjun M S**](https://arjun-ms.snapcv.me/)
 
-
-
 ## 🛡️ License
 
 MIT License
-
